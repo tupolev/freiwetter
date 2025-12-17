@@ -1,0 +1,47 @@
+{
+    "manifest_version": 2,
+    "name": "Wetteronline Overlay Remover",
+    "version": "1.0.0",
+    "description": "Removes subscription and ad-blocker detection overlays from wetteronline.de",
+    "permissions": [
+        "storage",
+        "activeTab",
+        "*://*.wetteronline.de/*"
+    ],
+    "browser_action": {
+        "default_popup": "popup.html",
+        "default_icon": {
+            "16": "icons/icon-16.png",
+            "64": "icons/icon-64.png",
+            "128": "icons/icon-128.png"
+        }
+    },
+    "icons": {
+        "16": "icons/icon-16.png",
+        "64": "icons/icon-64.png",
+        "128": "icons/icon-128.png"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "*://*.wetteronline.de/*"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "run_at": "document_start",
+            "all_frames": true
+        }
+    ],
+    "background": {
+        "scripts": [
+            "background.js"
+        ]
+    },
+    "browser_specific_settings": {
+        "gecko": {
+            "id": "wetteronline-overlay-remover@freiwetter.local",
+            "strict_min_version": "57.0"
+        }
+    }
+}

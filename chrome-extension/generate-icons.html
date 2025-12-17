@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Icon Generator</title>
+</head>
+
+<body>
+    <canvas id="canvas16" width="16" height="16"></canvas>
+    <canvas id="canvas48" width="48" height="48"></canvas>
+    <canvas id="canvas128" width="128" height="128"></canvas>
+
+    <script>
+        function drawIcon(canvas) {
+            const ctx = canvas.getContext('2d');
+            const size = canvas.width;
+            const scale = size / 128;
+
+            // Clear canvas
+            ctx.clearRect(0, 0, size, size);
+
+            // Draw sun
+            ctx.fillStyle = '#FDB813';
+            ctx.beginPath();
+            ctx.arc(64 * scale, 50 * scale, 20 * scale, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Draw sun rays
+            ctx.strokeStyle = '#FDB813';
+            ctx.lineWidth = 3 * scale;
+            ctx.lineCap = 'round';
+
+            const rays = [
+                [64, 20, 64, 10],
+                [84, 30, 91, 23],
+                [94, 50, 104, 50],
+                [44, 30, 37, 23],
+                [34, 50, 24, 50]
+            ];
+
+            rays.forEach(([x1, y1, x2, y2]) => {
+                ctx.beginPath();
+                ctx.moveTo(x1 * scale, y1 * scale);
+                ctx.lineTo(x2 * scale, y2 * scale);
+                ctx.stroke();
+            });
+
+            // Draw cloud
+            ctx.fillStyle = 'white';
+            ctx.strokeStyle = '#E0E0E0';
+            ctx.lineWidth = 1 * scale;
+
+            // Cloud parts
+            ctx.beginPath();
+            ctx.ellipse(50 * scale, 75 * scale, 18 * scale, 15 * scale, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.ellipse(64 * scale, 70 * scale, 20 * scale, 18 * scale, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.ellipse(78 * scale, 75 * scale, 18 * scale, 15 * scale, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillRect(50 * scale, 75 * scale, 28 * scale, 15 * scale);
+        }
+
+        // Draw all sizes
+        drawIcon(document.getElementById('canvas16'));
+        drawIcon(document.getElementById('canvas48'));
+        drawIcon(document.getElementById('canvas128'));
+
+        // Download function
+        function downloadCanvas(canvas, filename) {
+            canvas.toBlob(blob => {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                a.click();
+                URL.revokeObjectURL(url);
+            });
+        }
+
+        // Auto-download after 1 second
+        setTimeout(() => {
+            downloadCanvas(document.getElementById('canvas16'), 'icon-16.png');
+            setTimeout(() => {
+                downloadCanvas(document.getElementById('canvas48'), 'icon-48.png');
+                setTimeout(() => {
+                    downloadCanvas(document.getElementById('canvas128'), 'icon-128.png');
+                }, 500);
+            }, 500);
+        }, 1000);
+    </script>
+</body>
+
+</html>
